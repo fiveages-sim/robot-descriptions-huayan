@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="HY7JointInterface" params="name initial:=0">
+    <joint name="${name}">
+      <xacro:if value="${not hy7_real or hy7_position}">
+        <command_interface name="position"/>
+      </xacro:if>
+      <state_interface name="position"><xacro:unless value="${hy7_real}"><param name="initial_value">${initial}</param></xacro:unless></state_interface>
+      <xacro:unless value="${hy7_real and hy7_position and arm_config == 'dual' and '$(arg position_only_feedback)'.lower() == 'true'}">
+        <state_interface name="velocity"/>
+      </xacro:unless>
+      <xacro:unless value="${hy7_real}"><state_interface name="effort"/></xacro:unless>
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="HY7Interfaces" params="name:='' initial_joint2:=0 initial_joint5:=0">
+    <xacro:property name="prefix" value="${name + '_' if name else ''}"/>
+    <xacro:HY7JointInterface name="${prefix}joint1"/>
+    <xacro:HY7JointInterface name="${prefix}joint2" initial="${initial_joint2}"/>
+    <xacro:HY7JointInterface name="${prefix}joint3"/>
+    <xacro:HY7JointInterface name="${prefix}joint4"/>
+    <xacro:HY7JointInterface name="${prefix}joint5" initial="${initial_joint5}"/>
+    <xacro:HY7JointInterface name="${prefix}joint6"/>
+    <xacro:HY7JointInterface name="${prefix}joint7"/>
+  </xacro:macro>
+</robot>
