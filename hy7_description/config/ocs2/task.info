@@ -77,7 +77,7 @@ mpc
     ; 独立 MPC/MRT 节点的期望频率；控制器实际频率由 ROS 参数
     ; mpc_frequency / update_rate 决定，不能仅依据本节判断实际运行频率。
     mpcDesiredFrequency             50     ; [Hz]
-    mrtDesiredFrequency             50     ; [Hz]
+    mrtDesiredFrequency             100     ; [Hz]
 }
 
 rollout
