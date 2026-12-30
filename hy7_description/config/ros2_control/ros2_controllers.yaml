@@ -1,6 +1,6 @@
 controller_manager:
   ros__parameters:
-    update_rate: 100
+    update_rate: 250
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
     ocs2_arm_controller:
@@ -9,8 +9,8 @@ controller_manager:
 ocs2_arm_controller:
   ros__parameters:
     robot_name: hy7
-    update_rate: 100
-    mpc_frequency: 50
+    update_rate: 250
+    mpc_frequency: 100
     joints:
     - left_joint1
     - left_joint2

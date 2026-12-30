@@ -1,7 +1,7 @@
 # Single-arm configuration for all backends; joints are unprefixed.
 controller_manager:
   ros__parameters:
-    update_rate: 100
+    update_rate: 250
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
     ocs2_arm_controller:
@@ -11,7 +11,7 @@ ocs2_arm_controller:
     robot_name: hy7
     cached_ob_state: false  # Pass measured joints to MPC, including after HOLD.
     info_file_name: single
-    update_rate: 100
+    update_rate: 250
     mpc_frequency: 100
     joints:
     - joint1
