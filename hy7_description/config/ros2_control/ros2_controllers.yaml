@@ -1,9 +1,6 @@
 controller_manager:
   ros__parameters:
     update_rate: 100
-    # Avoid skipping a full period after a late cycle. Driver deadlines still apply.
-    overruns.manage: false
-    enforce_command_limits: true
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
     ocs2_arm_controller:
