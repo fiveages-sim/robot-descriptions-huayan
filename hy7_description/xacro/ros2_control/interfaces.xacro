@@ -2,13 +2,9 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="HY7JointInterface" params="name initial:=0">
     <joint name="${name}">
-      <xacro:if value="${not hy7_real or hy7_position}">
-        <command_interface name="position"/>
-      </xacro:if>
+      <command_interface name="position"/>
       <state_interface name="position"><xacro:unless value="${hy7_real}"><param name="initial_value">${initial}</param></xacro:unless></state_interface>
-      <xacro:unless value="${hy7_real and hy7_position and arm_config == 'dual' and '$(arg position_only_feedback)'.lower() == 'true'}">
-        <state_interface name="velocity"/>
-      </xacro:unless>
+      <state_interface name="velocity"/>
       <xacro:unless value="${hy7_real}"><state_interface name="effort"/></xacro:unless>
     </joint>
   </xacro:macro>

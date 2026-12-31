@@ -6,7 +6,7 @@ single-arm and dual-arm configurations.
 ## 1. Build
 
 ```bash
-cd ~/hy7_ws
+cd ~/ros2_ws
 source /opt/ros/jazzy/setup.bash
 colcon build --packages-up-to hy7_description --symlink-install
 source install/setup.bash
@@ -86,11 +86,11 @@ an operator ready at the emergency stop.
 ```bash
 ros2 launch ocs2_arm_controller demo.launch.py \
   robot:=hy7 type:=dual hardware:=real \
-  hardware_host:=192.168.0.10 hardware_mode:=position
+  hardware_device_ip:=192.168.0.10
 ```
 
-`hardware:=real` loads `huayan_ros2_control/HuayanHardware` in position mode.
-Set `hardware_host` to the controller IP. For single-arm control, append
+`hardware:=real` loads `huayan_ros2_control/HuayanHardware`.
+Set `hardware_device_ip` to the controller IP. For single-arm control, append
 `type:=left variant:=single` or `type:=right variant:=single`.
 See [robot.xacro](xacro/ros2_control/robot.xacro) for hardware defaults.
 
