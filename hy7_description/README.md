@@ -78,7 +78,8 @@ ros2 launch ocs2_arm_controller demo.launch.py robot:=hy7 hardware:=isaac enable
 - Real Hardware
 
 **By default, the driver enables both arms and starts ServoJ, even in
-single-arm mode.** Only offline tests have been completed. Online self-collision
+single-arm mode.** Real-hardware checks have covered ServoJ and optional
+impedance startup, but not every load or Cartesian motion. Online self-collision
 checking is disabled. Verify the robot model, controller IP and motion limits.
 Use exclusive access. Keep both arms stationary, clear the workspace and have
 an operator ready at the emergency stop.
@@ -93,6 +94,10 @@ ros2 launch ocs2_arm_controller demo.launch.py \
 Set `hardware_device_ip` to the controller IP. For single-arm control, append
 `type:=left variant:=single` or `type:=right variant:=single`.
 See [robot.xacro](xacro/ros2_control/robot.xacro) for hardware defaults.
+Optional joint or Cartesian impedance control is selected with
+`hardware_arm_ctrl_mode:=JOINT_IMPEDANCE` or `hardware_arm_ctrl_mode:=CART_IMPEDANCE` and
+the related gain arguments;
+see the `huayan_ros2_control` package README for defaults and constraints.
 
 Confirm HOLD and fresh feedback before sending a target. Stop with Ctrl+C in
 the launch terminal and verify that both arms are stationary and disabled.

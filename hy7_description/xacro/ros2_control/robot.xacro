@@ -6,6 +6,18 @@
   <xacro:arg name="world_base_rpy" default="0 0 0"/>
   <!-- FA hardware_* overrides apply only to the real backend. SI units. -->
   <xacro:arg name="device_ip" default="192.168.0.10"/>
+  <!-- Optional force/impedance control. arm_ctrl_mode accepts POSITION,
+       JOINT_IMPEDANCE or CART_IMPEDANCE (case-insensitive). Gain lists accept one value
+       per controlled arm, or left and right blocks separated by commas. -->
+  <xacro:arg name="arm_ctrl_mode" default="position"/>
+  <xacro:arg name="impedance_app" default="0"/>
+  <xacro:arg name="joint_kp" default="80,80,40,40,20,20,10"/>
+  <xacro:arg name="joint_kd" default="20,20,10,10,5,5,2"/>
+  <xacro:arg name="cartesian_kp" default="2500,2500,2500,20,20,20"/>
+  <xacro:arg name="cartesian_kd" default="100,100,100,5,5,5"/>
+  <xacro:arg name="nullspace_enabled" default="true"/>
+  <xacro:arg name="nullspace_kp" default="2,2,2,2,2,2,2"/>
+  <xacro:arg name="nullspace_kd" default="1,1,1,1,1,1,1"/>
   <!-- The cabinet enables both arms, including for single-arm position control. -->
   <xacro:property name="hy7_real" value="${'$(arg ros2_control_hardware_type)' == 'real'}"/>
   <xacro:if value="${hy7_real}">
@@ -37,6 +49,15 @@
         <plugin>huayan_ros2_control/HuayanHardware</plugin>
         <param name="device_ip">$(arg device_ip)</param>
         <param name="type">${arm_config}</param>
+        <param name="arm_ctrl_mode">$(arg arm_ctrl_mode)</param>
+        <param name="impedance_app">$(arg impedance_app)</param>
+        <param name="joint_kp">$(arg joint_kp)</param>
+        <param name="joint_kd">$(arg joint_kd)</param>
+        <param name="cartesian_kp">$(arg cartesian_kp)</param>
+        <param name="cartesian_kd">$(arg cartesian_kd)</param>
+        <param name="nullspace_enabled">$(arg nullspace_enabled)</param>
+        <param name="nullspace_kp">$(arg nullspace_kp)</param>
+        <param name="nullspace_kd">$(arg nullspace_kd)</param>
       </xacro:if>
       <xacro:unless value="${hy7_real}">
         <xacro:simulation_hardware_plugin hardware_type="$(arg ros2_control_hardware_type)"/>
